@@ -1,0 +1,994 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotspote Mobile | Laxmi Nagar</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6fa;
+    color: #111827;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    background: #080f1e;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    background: linear-gradient(120deg, #080f1e, #172d55, #075985);
+    color: white;
+    padding: 65px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #dbeafe;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 290px;
+    max-width: 100%;
+    border-radius: 22px;
+}
+
+.btn {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #0369a1;
+    transform: translateY(-2px);
+}
+
+.section {
+    padding: 48px 6%;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* SEARCH */
+
+.search-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 16px 48px 16px 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.search-wrapper input:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2,132,199,0.12);
+}
+
+.clear-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* BRANDS */
+
+.brand-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.brand-btn {
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #334155;
+    padding: 10px 17px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.brand-btn:hover,
+.brand-btn.active {
+    background: #0f172a;
+    color: white;
+    border-color: #0f172a;
+}
+
+/* TOOLBAR */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.results-count {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.toolbar select {
+    padding: 11px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    outline: none;
+}
+
+/* PRODUCTS */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    transition: 0.25s;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(15,23,42,0.08);
+}
+
+.product-image {
+    height: 230px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.product-image img {
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-brand {
+    font-size: 11px;
+    color: #0284c7;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.product-name {
+    font-size: 17px;
+    margin: 8px 0;
+    min-height: 42px;
+    line-height: 1.4;
+}
+
+.product-storage {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.price-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.product-mrp {
+    color: #94a3b8;
+    font-size: 13px;
+    text-decoration: line-through;
+}
+
+.product-discount {
+    color: #15803d;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-card .btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* EMPTY SEARCH */
+
+.empty-state {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 14px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+/* OFFER */
+
+.offer-banner {
+    margin: 0 6% 50px;
+    background: linear-gradient(120deg, #dbeafe, #e0f2fe);
+    padding: 35px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.offer-banner h2 {
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+.offer-banner p {
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #080f1e;
+    color: white;
+    padding: 40px 6%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-top: 8px;
+}
+
+footer a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.copyright {
+    border-top: 1px solid #293449;
+    margin-top: 25px;
+    padding-top: 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* WHATSAPP */
+
+.whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero img {
+        width: 220px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 175px;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-name {
+        font-size: 15px;
+    }
+
+    .product-price {
+        font-size: 17px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 420px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HOTSPOTE <span>MOBILE</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#phones">All Phones</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Your Phone.<br><span>Your Choice.</span></h1>
+
+        <p>
+            Explore smartphones from all top brands.
+            Find your favourite phone at Hotspote Mobile,
+            Laxmi Nagar, Delhi.
+        </p>
+
+        <a href="#phones" class="btn">Explore Phones →</a>
+    </div>
+
+    <img
+        src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"
+        alt="Smartphone store"
+    >
+</section>
+
+<section class="section" id="phones">
+
+    <h2 class="section-title">Explore Smartphones</h2>
+
+    <p class="section-subtitle">
+        Search your favourite smartphone by model, brand or storage.
+    </p>
+
+    <!-- SEARCH BAR -->
+    <div class="search-area">
+
+        <div class="search-wrapper">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search iPhone 17, Samsung, OnePlus..."
+                autocomplete="off"
+            >
+
+            <button class="clear-btn" id="clearSearch" title="Clear search">×</button>
+
+        </div>
+
+    </div>
+
+    <!-- BRAND BUTTONS -->
+    <div class="brand-filters" id="brandFilters"></div>
+
+    <!-- SORTING -->
+    <div class="toolbar">
+
+        <div class="results-count" id="resultsCount"></div>
+
+        <select id="sortSelect">
+            <option value="default">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+        </select>
+
+    </div>
+
+    <!-- PRODUCT LIST -->
+    <div class="products-grid" id="productsGrid"></div>
+
+</section>
+
+<section class="offer-banner">
+
+    <h2>Looking for a better deal?</h2>
+
+    <p>
+        Ask us about today's price, available colours,
+        storage options and stock.
+    </p>
+
+    <a href="#" class="btn" id="generalWhatsApp">
+        Contact on WhatsApp
+    </a>
+
+</section>
+
+<footer id="contact">
+
+    <div class="footer-content">
+
+        <div>
+            <h2>HOTSPOTE MOBILE</h2>
+            <p>Smartphones & latest technology</p>
+        </div>
+
+        <div>
+            <h3>Store Location</h3>
+            <p>Laxmi Nagar, Delhi, India</p>
+            <p>Visit our store for availability and offers.</p>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>WhatsApp: Update your number in code</p>
+            <p>All brands | Latest smartphones</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Hotspote Mobile Store. All rights reserved.
+    </div>
+
+</footer>
+
+<a href="#" id="floatingWhatsApp" class="whatsapp-float">
+    WhatsApp
+</a>
+
+<script>
+
+// ============================================
+// 1. STORE WHATSAPP NUMBER
+// ============================================
+
+// Apna WhatsApp number yahan likho.
+// Example: "919876543210"
+// +, spaces ya dash mat lagana.
+
+const whatsappNumber = "91XXXXXXXXXX";
+
+
+// ============================================
+// 2. PRODUCT DATA
+// ============================================
+
+// Prices below are DEMO prices, not verified live store prices.
+// Replace them with your actual selling prices and MRP.
+
+const phones = [
+
+    // APPLE
+    { brand:"Apple", name:"iPhone 17 Pro Max", storage:"256GB", price:149900, mrp:154900 },
+    { brand:"Apple", name:"iPhone 17 Pro", storage:"256GB", price:129900, mrp:134900 },
+    { brand:"Apple", name:"iPhone 17", storage:"256GB", price:82900, mrp:84900 },
+    { brand:"Apple", name:"iPhone 16 Pro Max", storage:"256GB", price:129900, mrp:144900 },
+    { brand:"Apple", name:"iPhone 16", storage:"128GB", price:69900, mrp:79900 },
+    { brand:"Apple", name:"iPhone 15", storage:"128GB", price:59900, mrp:69900 },
+
+    // SAMSUNG
+    { brand:"Samsung", name:"Galaxy S25 Ultra", storage:"256GB", price:129999, mrp:141999 },
+    { brand:"Samsung", name:"Galaxy S25+", storage:"256GB", price:99999, mrp:109999 },
+    { brand:"Samsung", name:"Galaxy S25", storage:"256GB", price:79999, mrp:84999 },
+    { brand:"Samsung", name:"Galaxy A56 5G", storage:"256GB", price:38999, mrp:41999 },
+    { brand:"Samsung", name:"Galaxy A36 5G", storage:"128GB", price:30999, mrp:33999 },
+    { brand:"Samsung", name:"Galaxy M Series", storage:"128GB", price:14999, mrp:17999 },
+
+    // ONEPLUS
+    { brand:"OnePlus", name:"OnePlus 13", storage:"256GB", price:69999, mrp:72999 },
+    { brand:"OnePlus", name:"OnePlus 13R", storage:"256GB", price:42999, mrp:46999 },
+    { brand:"OnePlus", name:"OnePlus Nord 5", storage:"256GB", price:32999, mrp:35999 },
+    { brand:"OnePlus", name:"OnePlus Nord CE", storage:"128GB", price:22999, mrp:24999 },
+
+    // VIVO
+    { brand:"Vivo", name:"Vivo X Series", storage:"256GB", price:79999, mrp:84999 },
+    { brand:"Vivo", name:"Vivo V Series", storage:"256GB", price:34999, mrp:37999 },
+    { brand:"Vivo", name:"Vivo T Series", storage:"128GB", price:19999, mrp:21999 },
+    { brand:"Vivo", name:"Vivo Y Series", storage:"128GB", price:14999, mrp:16999 },
+
+    // OPPO
+    { brand:"Oppo", name:"Oppo Find Series", storage:"256GB", price:69999, mrp:74999 },
+    { brand:"Oppo", name:"Oppo Reno Series", storage:"256GB", price:39999, mrp:42999 },
+    { brand:"Oppo", name:"Oppo F Series", storage:"128GB", price:24999, mrp:26999 },
+    { brand:"Oppo", name:"Oppo A Series", storage:"128GB", price:14999, mrp:16999 },
+
+    // XIAOMI / REDMI
+    { brand:"Xiaomi", name:"Xiaomi 15", storage:"256GB", price:64999, mrp:69999 },
+    { brand:"Xiaomi", name:"Redmi Note Series", storage:"256GB", price:24999, mrp:27999 },
+    { brand:"Xiaomi", name:"Redmi Number Series", storage:"128GB", price:16999, mrp:18999 },
+    { brand:"Xiaomi", name:"Redmi A Series", storage:"128GB", price:8999, mrp:9999 },
+
+    // REALME
+    { brand:"Realme", name:"Realme GT Series", storage:"256GB", price:49999, mrp:54999 },
+    { brand:"Realme", name:"Realme Number Series", storage:"256GB", price:27999, mrp:29999 },
+    { brand:"Realme", name:"Realme P Series", storage:"128GB", price:17999, mrp:19999 },
+    { brand:"Realme", name:"Realme C Series", storage:"128GB", price:10999, mrp:12999 },
+
+    // MOTOROLA
+    { brand:"Motorola", name:"Motorola Edge Series", storage:"256GB", price:39999, mrp:44999 },
+    { brand:"Motorola", name:"Motorola G Series", storage:"128GB", price:17999, mrp:19999 },
+    { brand:"Motorola", name:"Motorola Razr", storage:"256GB", price:69999, mrp:79999 },
+
+    // NOTHING
+    { brand:"Nothing", name:"Nothing Phone Series", storage:"256GB", price:39999, mrp:42999 },
+    { brand:"Nothing", name:"CMF Phone", storage:"128GB", price:17999, mrp:19999 },
+
+    // POCO
+    { brand:"Poco", name:"Poco F Series", storage:"256GB", price:32999, mrp:35999 },
+    { brand:"Poco", name:"Poco X Series", storage:"256GB", price:24999, mrp:27999 },
+    { brand:"Poco", name:"Poco M Series", storage:"128GB", price:14999, mrp:16999 }
+
+];
+
+
+// ============================================
+// 3. PRODUCT IMAGE SYSTEM
+// ============================================
+
+// Demo product images.
+// Replace later with the actual image of each model.
+
+const phoneImages = [
+    "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=500&q=80",
+    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80",
+    "https://images.unsplash.com/photo-1598327105666-5b89324b4b02?auto=format&fit=crop&w=500&q=80"
+];
+
+
+// ============================================
+// 4. STATE
+// ============================================
+
+let selectedBrand = "All";
+let searchText = "";
+let sortMode = "default";
+
+const grid = document.getElementById("productsGrid");
+const searchInput = document.getElementById("searchInput");
+const clearSearch = document.getElementById("clearSearch");
+const resultsCount = document.getElementById("resultsCount");
+const sortSelect = document.getElementById("sortSelect");
+const brandFilters = document.getElementById("brandFilters");
+
+
+// ============================================
+// 5. PRICE FORMAT
+// ============================================
+
+function formatPrice(price) {
+    return "₹" + Number(price).toLocaleString("en-IN");
+}
+
+
+// ============================================
+// 6. CREATE BRAND FILTERS AUTOMATICALLY
+// ============================================
+
+function createBrandFilters() {
+
+    const brands = ["All", ...new Set(phones.map(phone => phone.brand))];
+
+    brandFilters.innerHTML = "";
+
+    brands.forEach(brand => {
+
+        const button = document.createElement("button");
+
+        button.className = "brand-btn";
+        button.textContent = brand;
+
+        if (brand === selectedBrand) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+
+            selectedBrand = brand;
+
+            document.querySelectorAll(".brand-btn").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            displayPhones();
+
+        });
+
+        brandFilters.appendChild(button);
+
+    });
+
+}
+
+
+// ============================================
+// 7. WHATSAPP LINK
+// ============================================
+
+function createWhatsAppLink(phone) {
+
+    const message = phone
+        ? `Hello Hotspote Mobile Store! I want to know the price and availability of ${phone.name} (${phone.storage}).`
+        : "Hello Hotspote Mobile Store! Please share today's best smartphone deals.";
+
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+}
+
+
+// ============================================
+// 8. SEARCH + FILTER + SORT
+// ============================================
+
+function displayPhones() {
+
+    searchText = searchInput.value.trim().toLowerCase();
+
+    clearSearch.style.display = searchText ? "block" : "none";
+
+    // Brand filtering
+    let filteredPhones = phones.filter(phone => {
+
+        const brandMatch =
+            selectedBrand === "All" || phone.brand === selectedBrand;
+
+        // Search in brand, model, storage, etc.
+        const searchableText = (
+            phone.brand + " " +
+            phone.name + " " +
+            phone.storage
+        ).toLowerCase();
+
+        const searchMatch = searchableText.includes(searchText);
+
+        return brandMatch && searchMatch;
+
+    });
+
+
+    // Sorting
+    if (sortMode === "low") {
+        filteredPhones.sort((a, b) => a.price - b.price);
+    }
+
+    if (sortMode === "high") {
+        filteredPhones.sort((a, b) => b.price - a.price);
+    }
+
+    if (sortMode === "name") {
+        filteredPhones.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+
+    // Results count
+    resultsCount.textContent =
+        `Showing ${filteredPhones.length} phones`;
+
+
+    // Empty search result
+    if (filteredPhones.length === 0) {
+
+        grid.innerHTML = `
+            <div class="empty-state">
+                <h3>😕 No phone found</h3>
+                <p>Try searching with another phone name or brand.</p>
+                <button class="btn" onclick="resetFilters()">
+                    Show All Phones
+                </button>
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    // Create product cards
+    grid.innerHTML = filteredPhones.map(phone => {
+
+        const image = phoneImages[
+            phones.indexOf(phone) % phoneImages.length
+        ];
+
+        const discount = phone.mrp > phone.price
+            ? Math.round((phone.mrp - phone.price) / phone.mrp * 100)
+            : 0;
+
+        return `
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img
+                        src="${image}"
+                        alt="${phone.brand} ${phone.name}"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="product-info">
+
+                    <span class="product-brand">${phone.brand}</span>
+
+                    <h3 class="product-name">${phone.name}</h3>
+
+                    <p class="product-storage">${phone.storage}</p>
+
+                    <div class="price-row">
+                        <span class="product-price">
+                            ${formatPrice(phone.price)}
+                        </span>
+
+                        <span class="product-mrp">
+                            ${formatPrice(phone.mrp)}
+                        </span>
+                    </div>
+
+                    <div class="product-discount">
+                        ${discount > 0 ? discount + "% demo discount" : ""}
+                    </div>
+
+                    <a
+                        href="${createWhatsAppLink(phone)}"
+                        class="btn"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Check Price on WhatsApp
+                    </a>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// ============================================
+// 9. CLEAR SEARCH
+// ============================================
+
+clearSearch.addEventListener("click", () => {
+
+    searchInput.value = "";
+    selectedBrand = "All";
+    sortMode = "default";
+    sortSelect.value = "default";
+
+    createBrandFilters();
+    displayPhones();
+
+    searchInput.focus();
+
+});
+
+
+// ============================================
+// 10. SEARCH INPUT
+// ============================================
+
+searchInput.addEventListener("input", displayPhones);
+
+
+// ============================================
+// 11. SORTING
+// ============================================
+
+sortSelect.addEventListener("change", () => {
+
+    sortMode = sortSelect.value;
+    displayPhones();
+
+});
+
+
+// ============================================
+// 12. RESET EVERYTHING
+// ============================================
+
+function resetFilters() {
+
+    selectedBrand = "All";
+    searchInput.value = "";
+    sortMode = "default";
+    sortSelect.value = "default";
+
+    createBrandFilters();
+    displayPhones();
+
+}
+
+
+// ============================================
+// 13. GENERAL WHATSAPP
+// ============================================
+
+document.getElementById("generalWhatsApp").href =
+    createWhatsAppLink(null);
+
+document.getElementById("floatingWhatsApp").href =
+    createWhatsAppLink(null);
+
+
+// ============================================
+// 14. START WEBSITE
+// ============================================
+
+createBrandFilters();
+displayPhones();
+
+</script>
+
+</body>
+</html>
